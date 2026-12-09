@@ -1,0 +1,24 @@
+{
+ "slug": "000-demo",
+ "title": "Pinky Promise",
+ "format": "short",
+ "voice": {
+  "provider": "elevenlabs",
+  "voice_id": "VWoZS7XxvCTNUPpiPuUJ",
+  "voice_b": "",
+  "model": "eleven_v4",
+  "pitch": 1.6,
+  "tempo": 1.25
+ },
+ "wpm": 240,
+ "gap": 0.12,
+ "tail": 0.9,
+ "breaths": {
+  "3": 0.25,
+  "5": 0.2,
+  "7": 0.3,
+  "10": 0.2
+ },
+ "music": [],
+ "sfx": []
+}
