@@ -30,4 +30,4 @@ for i, k in enumerate(keys):
     s = max(s, first[k] - .35); e = min(e, last[k] + .45)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{s:.3f}', '-to', f'{e:.3f}', '-i', src, '-c:a', 'libmp3lame', '-q:a', '2', f'voice/{k}.mp3'], check=True)
     print(f'part {k}: {s:7.2f} to {e:7.2f} s')
-print('cut', len(keys), 'parts. Next: copy them to voice/raw, transcribe, align.py, timeline.py (SKILL.md step 4)')
+print('cut', len(keys), 'parts. Next: copy them to voice/raw, transcribe, align.py, timeline.py (SKILL.md step 3)')

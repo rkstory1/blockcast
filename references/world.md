@@ -71,6 +71,13 @@ More skies and surfaces: `./py ../fetch.py search grass` then `./py ../fetch.py 
   `{ ...MOODS.day, sunPos: [6, 20, -20], skyRot: 60 }` (the demo's DOORS).
 - `golden` blows out when the camera faces the sunset: use a warm day (WARM) for memories instead.
 
+## Glow (`glow.tsx`)
+
+`<Glow at={[x, groundY, z]} k={glowUp(t, cue(5, 'smiled'), 0, 1)} t={t} s={scale} />`: a halo, a light on the ground and
+sparks around a person (k 0 none, 1 a person, 5 "a thousand watts"). The halo hides from the ambient occlusion pass
+(otherwise it is a black card). Keep it at the body: a light in front of a face washes it to white, and k above 2 with
+post bloom above 0.5 blows the whole frame out. Lantern or rain moods: keep rain streaks 1.5 m or more from the camera.
+
 ## On top of the 3D (`overlay.tsx`)
 
 - Captions are automatic: a small white line and the last word big, in caps and one colour, at `y` 0.66.

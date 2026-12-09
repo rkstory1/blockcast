@@ -23,6 +23,9 @@ const loadTex = (url: string, srgb: boolean) => {
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
   imgs.set(url, t); return t;
 };
+// a cloned kit texture warns once per frame until its image arrives (harmless, it is drawn once loaded): keep the logs readable
+if (typeof window !== 'undefined' && !(window as any).__bcWarn) { (window as any).__bcWarn = 1; const w = console.warn.bind(console);
+  console.warn = (...a: any[]) => { if (String(a[0]).includes('marked for update but no image data')) return; w(...a); }; }
 const rep = (t: THREE.Texture, rx: number, ry: number) => { const c = t.clone(); c.repeat.set(rx, ry); return c; };
 
 export type Surf = { tint?: string; rough?: number; normal?: number; metal?: number; emissive?: string; ei?: number };

@@ -37,7 +37,6 @@ check() {
   ls -d "$KIT"/node_modules/.remotion/chrome-headless-shell >/dev/null 2>&1 && ok "render browser" || no "render browser (remotion browser ensure)"
   [ -f "$SHARED/assets/hdri/kloofendal_48d_partly_cloudy_puresky.hdr" ] && [ -f "$SHARED/assets/tex/leafy_grass/diff.jpg" ] && ok "skies and surfaces (Poly Haven, CC0)" || no "skies and surfaces in $SHARED/assets (fetch.py kit)"
   echo "  workspace: $HOME_DIR"
-  [ -f "$HOME_DIR/channel.json" ] && ok "channel profile ($HOME_DIR/channel.json)" || echo "  (no channel profile yet: the skill asks for it on the first short)"
   [ "$MISSING" = 0 ] && echo "Everything is ready." || echo "Run: setup.sh install"
 }
 

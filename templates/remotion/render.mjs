@@ -6,7 +6,7 @@
 import { bundle } from '@remotion/bundler';
 import { renderMedia, selectComposition } from '@remotion/renderer';
 import { execFileSync } from 'child_process';
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'fs';
 import path from 'path';
 import TL from './src/timeline.json' with { type: 'json' };
 
@@ -22,10 +22,13 @@ const bx = { chromiumOptions: { gl: process.env.GL || 'angle' }, ...(process.env
 const conc = +(process.env.CONC || 2);
 const composition = await selectComposition({ serveUrl, id: process.env.ID || 'Video', ...bx });
 const only = process.env.ONLY ? +process.env.ONLY : null;
+// newest change in src/ and public/: a segment older than that, or one that still had flashes, is rendered again
+const newest = (d) => existsSync(d) ? Math.max(0, ...readdirSync(d, { withFileTypes: true }).map((x) => x.isDirectory() ? newest(`${d}/${x.name}`) : statSync(`${d}/${x.name}`).mtimeMs)) : 0;
+const srcTime = Math.max(newest('src'), newest('public'));
 for (const [s, e] of segs) {
   if (only !== null && s !== only) continue;
   const f = `${dir}/s${pad(s)}-${pad(e)}.mp4`, mark = f.replace('.mp4', '.flashes');
-  if (existsSync(f) && existsSync(mark)) continue;
+  if (existsSync(f) && existsSync(mark) && +readFileSync(mark, 'utf8') === 0 && statSync(f).mtimeMs > srcTime) continue;
   let best = Infinity;
   for (let t = 0; t < +(process.env.TRIES || 3) && best > 0; t++) {
     const tmp = f.replace('.mp4', '.try.mp4');

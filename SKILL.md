@@ -1,6 +1,6 @@
 ---
 name: blockcast
-description: Make viral "In this world..." blocky 3D story Shorts (block-built characters with drawn faces in bright sunny 3D towns, a fast pitched-up storyteller voice, a cut every 1.5 seconds, one big coloured caption word, pop-up numbers like "-1 INCH"), from an idea to a finished 1080x1920 MP4 that renders in about half an hour on the user's own computer, not hours. Everything is built and animated in code with three.js inside Remotion with free CC0 skies and textures; no Blender, no AI video or image generator, no paid kit. Guides the user step by step and waits for their OK at every gate - install the tools, a strange rule and a story with 3 titles and the hook, the script in the proven "In this world" formula, the voice (ElevenLabs or their own, pitched and sped up the way the big channels sound), the look as stills, every shot cut on a spoken word, music and sound, the render, captions and upload copy. Use it whenever the user asks for a blockcast short, "In this town" or "In this world" animations, Roblox-style or blocky animated story Shorts, Shorts like Gneef, "a world where every lie makes you shrink" kind of stories, or block character story animations made with Claude.
+description: Make viral "In this world..." blocky 3D story Shorts (block-built characters with drawn faces in bright sunny 3D towns, a fast pitched-up storyteller voice, a cut every 1.5 seconds, one big coloured caption word, pop-up numbers like "-1 INCH"), from an idea to a finished 1080x1920 MP4 that renders in a few minutes on the user's own computer, not hours. Everything is built and animated in code with three.js inside Remotion with free CC0 skies and textures; no Blender, no AI video or image generator, no paid kit. Guides the user step by step and waits for their OK at every gate - install the tools, a strange rule and a story with 3 titles and the hook, the script in the proven "In this world" formula, the voice (ElevenLabs or their own, pitched and sped up the way the big channels sound), the look as stills, every shot cut on a spoken word, music and sound, the render, captions and upload copy. Use it whenever the user asks for a blockcast short, "In this town" or "In this world" animations, Roblox-style or blocky animated story Shorts, Shorts like Gneef, "a world where every lie makes you shrink" kind of stories, or block character story animations made with Claude.
 ---
 
 # blockcast: "In this world..." block story Shorts, from idea to upload
@@ -12,7 +12,7 @@ drawn faces that blink, talk, cry and gasp, standing in bright sunny 3D streets,
 wedding gardens under real HDR skies, a cut every 1.5 to 2 seconds, one big coloured caption word, pop-up numbers.
 
 Nothing is generated as an image or a video. Every frame is rendered from code on the user's computer, so a 40 second
-Short renders in about half an hour at 1080x1920 (the popular paid kits quote 3 to 4 hours a minute in Blender), it can
+Short renders in 1 to 3 minutes at 1080x1920 on an Apple Silicon Mac (the popular paid kits quote 3 to 4 hours a minute in Blender), it can
 be changed in seconds, and every story gets its own cast and world.
 
 Who does what: **you (Claude) run the whole pipeline; the user decides.** Never skip a gate. At each gate show the
@@ -69,7 +69,7 @@ Read `references/story.md` (the formula and the rule machine). In short:
 2. Pick **one rule**: a thing people do every day, tied to a body or world change you can see. Lies shrink you,
    compliments make you glow, every hour on the phone ages you a year. Then a hero who is the extreme of the rule, and
    one small innocent moment from the past that the rule remembers.
-3. `./py ytsearch.py "in this world you shrink"` (and the rule in other words): skip a rule a big channel already used.
+3. (after `setup.sh new`, which makes `./py`) `./py ytsearch.py "in this world you shrink"` (and the rule in other words): skip a rule a big channel already used.
 4. Show the user: the rule, the story in three lines, **3 titles** ("In This World, You Shrink For Every Broken
    Promise", searched for copies), and **the first line as it will be spoken**. Ask "Which one?" Wait.
 
@@ -88,7 +88,7 @@ Show the script and ask for the user's edits. YouTube wants a human pass on ever
 
 The sound of the genre is a warm male storyteller pitched up about 1.6x and sped up 1.25x: bright, fast, a little
 cartoon. `pace.sh` does it (pitch and tempo in `project.json` `voice`), so any normal voice works.
-Say the cost first: `./py tts.py --estimate` (about 1 ElevenLabs credit per character; a short is ~800 to 950).
+Say the cost first: `./py tts.py --estimate` (about 1.2 ElevenLabs credits per character on eleven_v4; a take of a short is ~1,000).
 - **A. ElevenLabs.** A friendly storyteller voice (tested: "Liam, Friendly US Storyteller") in `project.json`
   `voice.voice_id`, model eleven_v4 with the direction tags. Use the ElevenLabs connector if this Claude has one (one
   take of the whole script works best: one breath, one energy; then `./py split-voice.py voice/full.mp3`), or the API:
@@ -102,7 +102,9 @@ bash pace.sh                 # pitch 1.6, tempo 1.25, pauses cut; target 230 to 
 cp voice/[0-9]*.mp3 voice/raw/ && ./py transcribe.py voice/raw/[0-9]*.mp3 && ./py align.py && ./py timeline.py
 ```
 Measured on the big channel: narrator median pitch about 230 Hz, about 255 words a minute. Every cue now sits on the
-real spoken word; re-render stills and the shots move with the voice by themselves.
+real spoken word. Shots whose start is a `cue()` (as in the demo) move with the voice by themselves; a start written as a
+plain number does not. Spoken numbers listed in `numbers.txt` ("three whole feet = 3 whole feet") show as digits in the
+captions; cue such a phrase by its first word.
 
 ## Step 4 and 5. Look, then shots
 
@@ -112,7 +114,8 @@ Read `references/world.md` (the engine: cast, poses, faces, sets, moods, framing
   angry mom, a whisper, a crowd shock, a walk with a tall hero, a low angle, a placard, a swing flashback, a pinky
   promise, a car leaving, a night swing, a wedding with an arch and blossom trees, a priest, a shrink with a camera
   shake, gasping guests, doors bursting open, a crying close-up. Study them, then write the story's own.
-- **Cut on words, every 1.5 to 2 seconds.** Each shot starts on a word (`cue(part, 'word')` or its time) and the main
+- **Cut on words, every 1.5 to 2 seconds.** Each shot starts on a word: `[S07, cue(4, 'leo')]` and `t0={cue(4, 'leo')}`
+  (`cue(6, 'he', 1)` is the second "he") and the main
   action lands on another word (`shrink(t, cue(9, 'shrank'), TALL, SHORT)`).
 - Frame close and low: most shots are a face and chest (`h` 1.2 to 1.7) or one full person (`h` 2.6 to 3.2). The 9:16
   frame is only 56% as wide as it is tall: two people side by side need `h` 2.3 or more.
@@ -141,8 +144,10 @@ door. No audio ships with the skill; use tracks the user has the rights to (YouT
 cd remotion && nohup node render.mjs 1 > out/render.log 2>&1 &    # 1080x1920, 30 s segments, flash-checked, resumable
 cd .. && bash finish.sh                                           # out/<slug>.mp4 with the mix, and a phone copy
 ```
-Tell the user how long: about 25 to 35 minutes for a 40 s short at 1080x1920 on an Apple Silicon Mac (every shot has
-real shadows, ambient occlusion and bloom); about 4x that at 2x. Then stills every 2 s from the final file.
+Tell the user how long: about 1 to 3 minutes for a 40 s short at 1080x1920 on an Apple Silicon Mac; about 4x that at 2x.
+A segment is reused only if it was clean and newer than every file in src/ and public/. If flicker.py finds the same
+flash in all 3 tries, it is real content (something passing the lens), not a render glitch: look at that frame and fix
+the shot. Then stills every 2 s from the final file, and `./py srt.py` for the captions file to upload.
 
 ## Step 8. Package (gate)
 
@@ -172,7 +177,7 @@ uploads it themselves. Shorts settings: not made for kids; altered or synthetic 
 | `scripts/transcribe.py`, `align.py`, `timeline.py` | word timings (Whisper) on the script's own words, into timeline.json |
 | `scripts/mix.py`, `sfx.py`, `gap.py`, `voiceband.py` | the ducked -14 LUFS mix, effects on cue words, checks |
 | `scripts/srt.py`, `flicker.py`, `finish.sh`, `sheet.sh` | captions file, one-frame flash check, final files, contact sheets |
-| `templates/remotion/src/engine/` | `stage.tsx` (canvas, moods, sun and sky, camera, `shot()`), `post.tsx` (ambient occlusion, bloom, ACES, grade), `block.tsx` (the people: looks, 17 faces, hair, clothes, poses), `props.tsx` (street, houses, school, trees, rooms, furniture, swings, cars, signs), `overlay.tsx` (captions, pop-ups, placards), `assets.ts` (kit surfaces, painted materials), `time.ts` (cue, kf, talking, blink) |
+| `templates/remotion/src/engine/` | `stage.tsx` (canvas, moods, sun and sky, camera, `shot()`), `post.tsx` (ambient occlusion, bloom, ACES, grade), `block.tsx` (the people: looks, 17 faces, hair, clothes, poses), `props.tsx` (street, houses, school, trees, rooms, furniture, swings, cars, signs), `overlay.tsx` (captions, pop-ups, placards), `glow.tsx` (a person who glows), `assets.ts` (kit surfaces, painted materials), `time.ts` (cue, kf, talking, blink) |
 | `templates/remotion/src/shots.tsx` | the demo's 25 shots, the cast and the sets: the worked example |
 | `templates/project/` | per-short files: script.md and brief.md (the demo), project.json, upload.md |
 | `references/` | story (the formula and the rule machine), script, world (the engine guide), sound, lessons |

@@ -46,6 +46,20 @@
 - **The first music pick sat 17% in the voice band** and would have buried the narrator. Check `voiceband.py` before
   downloading the full file; under 2% (Pitfall: 1.0%).
 
+## From the first independent test run (The Saved Smile, 44 s, 27 shots)
+- **Glowing people drew black rectangles**: an additive sprite in the ambient occlusion pass. Found with a debug still
+  (walls painted flat colours). Now `glow.tsx`, which hides the halo from that pass.
+- **A point light 0.5 m in front of a face washed it to white**; four finale shots blew out to white with glow k=5,
+  120-intensity lights and bloom 0.9. Light at the body, k up to 2 on faces, bloom 0.5 or less.
+- **The same flash in all 3 render tries was a rain streak passing the lens**, not a glitch. Skip streaks near the camera.
+- **render.mjs kept a failed segment** after the shots changed ("finished" in 2 s). It now re-renders a segment that had
+  flashes or is older than src/ and public/.
+- **Shot starts written as numbers do not follow a new voice.** The demo's starts are cues now.
+- **Captions showed "Sixty"** because numbers.txt only fed srt.py. timeline.py now applies it to the captions too.
+- Credits are about 1.2 per character on eleven_v4 (995 for 830 characters), not 1.
+- One-sided cones (umbrellas) are black from below: `side: THREE.DoubleSide`.
+
 ## Time
-- A still at scale 0.4 takes about 15 to 17 s including the bundle; contact sheets of 10 to 20 stills take 3 to 6
-  minutes. The full 1080x1920 render of the 39 s demo takes about 30 minutes in segments of 900 frames.
+- A still at scale 0.4 takes about 11 to 17 s including the bundle. A 900-frame segment at 1080x1920 renders in about
+  40 s to 2.5 minutes on an Apple Silicon Mac, so a 40 s short takes 1 to 3 minutes (the first estimate of 30 minutes
+  in these docs was wrong).

@@ -6,7 +6,7 @@ caption word and pop-up numbers like **-1 INCH**.
 
 ![Frames from the demo short, Pinky Promise](docs/demo.jpg)
 
-**The demo** (Pinky Promise, 39 seconds, 25 shots) renders at 1080x1920 in about half an hour on an Apple Silicon
+**The demo** (Pinky Promise, 39 seconds, 25 shots) renders at 1080x1920 in a few minutes on an Apple Silicon
 Mac. No Blender, no AI video or image generator, no paid kit, no editing app: every frame is built from code with
 three.js inside Remotion, with free CC0 skies and surfaces from Poly Haven, on your own computer.
 

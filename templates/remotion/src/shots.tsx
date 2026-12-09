@@ -132,24 +132,24 @@ const S01: S = ({ t }) => <World mood={MOODS.day} t={t} t0={0} cam={shot([0, 1.5
 // 2 "every promise you break makes you shorter": wide and low, he shrinks on "shorter"
 const S02: S = ({ t }) => {
   const at = cue(1, 'shorter'), s = shrink(t, at, 1, 0.5);
-  return <World mood={MOODS.day} t={t} t0={1.19} cam={shot([0, 0.9, -0.7], 3.0, -18, 2, 50)} push={0.1}>
+  return <World mood={MOODS.day} t={t} t0={cue(1, 'every')} cam={shot([0, 0.9, -0.7], 3.0, -18, 2, 50)} push={0.1}>
     <Town /><Block look={MAN} pose={t > at ? POSE.shock() : POSE.stand(t)} face={{ e: t > at ? 'shock' : 'neutral', blink: blink(t) }} at={[0, SW, -0.7]} turn={-10} scale={s} />
   </World>;
 };
 // 3 "Promise your mom you'll clean your room": mom, angry, pointing
-const S03: S = ({ t }) => <World mood={MOODS.inside} t={t} t0={3.35} cam={shot([0.4, 1.5, 0], 1.7, -14, 2, 46)} push={0.1}>
+const S03: S = ({ t }) => <World mood={MOODS.inside} t={t} t0={cue(2, 'promise')} cam={shot([0.4, 1.5, 0], 1.7, -14, 2, 46)} push={0.1}>
   <Bedroom /><Block look={MOM} pose={{ ...POSE.angry(t), ra: kfArm(t, [[0, [20, 20]], [3.6, [85, 4]]]) }} face={{ e: 'angry', talk: Math.abs(Math.sin(t * 11)) * 0.8 }} at={[0.4, 0, 0]} turn={-12} />
 </World>;
 // 4 "and then don't? You lose an inch": the kid plays games in a messy room, and shrinks a little
 const S04: S = ({ t }) => {
   const at = cue(2, 'lose');
   const pad = <Box s={[1.4, 0.35, 0.7]} p={[0, 0, 0.3]} m={paint('#2a2a33', 0.3)} />;
-  return <World mood={MOODS.inside} t={t} t0={4.69} cam={shot([0.6, 0.8, 0.6], 2.0, 24, 8, 50)} push={0.1}>
+  return <World mood={MOODS.inside} t={t} t0={cue(2, 'and')} cam={shot([0.6, 0.8, 0.6], 2.0, 24, 8, 50)} push={0.1}>
     <Bedroom /><Block look={KID} pose={{ ...POSE.sit(t), la: [62, -8], ra: [62, -8], head: [0, 10, 0] }} face={{ e: t > at ? 'shock' : 'grin', blink: blink(t, 2) }} at={[0.6, 0.02, 0.6]} turn={10} scale={shrink(t, at, KIDS, KIDS * 0.9)} hold={pad} />
   </World>;
 };
 // 5 "Promise to keep your best friend's secret": a whisper in the schoolyard
-const S05: S = ({ t }) => <World mood={MOODS.day} t={t} t0={6.34} cam={shot([0, 1.25, 0], 1.6, 8, 2, 46)} push={0.12}>
+const S05: S = ({ t }) => <World mood={MOODS.day} t={t} t0={cue(3, 'promise')} cam={shot([0, 1.25, 0], 1.6, 8, 2, 46)} push={0.12}>
   <Yard />
   <Block look={KID} pose={{ ...POSE.stand(t), ra: [120, -30], lean: 10, head: [-20, 0, -8] }} face={{ e: 'smirk', talk: talking(t, [3]) * 0.4 }} at={[-0.35, 0, 0]} turn={70} scale={KIDS} />
   <Block look={GIRL} pose={{ ...POSE.stand(t, 2), head: [10, 0, 6] }} face={{ e: 'happy', blink: blink(t, 3) }} at={[0.4, 0, 0]} turn={-40} scale={KIDS} />
@@ -157,7 +157,7 @@ const S05: S = ({ t }) => <World mood={MOODS.day} t={t} t0={6.34} cam={shot([0, 
 // 6 "and spill it? There goes a whole foot": she tells everyone, and drops a foot
 const S06: S = ({ t }) => {
   const at = cue(3, 'whole');
-  return <World mood={MOODS.day} t={t} t0={8.02} cam={shot([0, 0.9, 0], 2.6, -10, 6, 50)} push={0.1}>
+  return <World mood={MOODS.day} t={t} t0={cue(3, 'spill')} cam={shot([0, 0.9, 0], 2.6, -10, 6, 50)} push={0.1}>
     <Yard />
     <Block look={GIRL} pose={t > at ? POSE.shock() : POSE.talk(t)} face={{ e: t > at ? 'scared' : 'grin', talk: t < at ? Math.abs(Math.sin(t * 12)) : 0 }} at={[0, 0, 0.3]} turn={0} scale={shrink(t, at, KIDS, KIDS * 0.6)} />
     <Block look={BOY2} pose={POSE.shock()} face={{ e: 'shock' }} at={[-1.1, 0, -0.6]} turn={30} scale={KIDS} />
@@ -168,7 +168,7 @@ const S06: S = ({ t }) => {
 // 7 "Leo was the tallest guy in town": he walks down the street, a head over everyone
 const S07: S = ({ t }) => {
   const x = -3 + (t - 10.02) * 1.1;
-  return <World mood={MOODS.day} t={t} t0={10.02} cam={{ p: [x + 4.2, 0.7, 2.6], tg: [x + 0.6, 1.7, -0.6], fov: 56 }} push={0}>
+  return <World mood={MOODS.day} t={t} t0={cue(4, 'leo')} cam={{ p: [x + 4.2, 0.7, 2.6], tg: [x + 0.6, 1.7, -0.6], fov: 56 }} push={0}>
     <Town />
     <Block look={LEO} pose={POSE.walk(t)} face={{ e: 'happy', blink: blink(t) }} at={[x, SW, -0.6]} turn={90} scale={TALL} />
     <Block look={BOY2} pose={POSE.walk(t + 0.4)} face={{ e: 'smile' }} at={[x + 2.4, SW, 0.1]} turn={90} scale={1} />
@@ -176,13 +176,13 @@ const S07: S = ({ t }) => {
   </World>;
 };
 // 8 "Almost seven feet": looking up at him
-const S08: S = ({ t }) => <World mood={MOODS.day} t={t} t0={11.78} cam={shot([0, 1.9, -0.6], 3.0, 10, -26, 54)} push={0.15}>
+const S08: S = ({ t }) => <World mood={MOODS.day} t={t} t0={cue(4, 'almost')} cam={shot([0, 1.9, -0.6], 3.0, 10, -26, 54)} push={0.15}>
   <Town /><Block look={LEO} pose={{ ...POSE.hipsHands(), head: [0, -6, 0] }} face={{ e: 'proud', blink: blink(t) }} at={[0, SW, -0.6]} turn={8} scale={TALL} />
 </World>;
 // 9 "Because he never promised anybody anything": a friend asks, he shrugs
 const S09: S = ({ t }) => {
   const ask = cue(4, 'never');
-  return <World mood={MOODS.day} t={t} t0={12.86} cam={shot([0.1, 1.5, -0.6], 3.3, -16, 2, 48)} push={0.1}>
+  return <World mood={MOODS.day} t={t} t0={cue(4, 'because')} cam={shot([0.1, 1.5, -0.6], 3.3, -16, 2, 48)} push={0.1}>
     <Town />
     <Block look={LEO} pose={t > ask + 0.3 ? POSE.shrug() : POSE.stand(t)} face={{ e: t > ask + 0.3 ? 'smirk' : 'neutral', blink: blink(t) }} at={[0.9, SW, -0.6]} turn={-50} scale={TALL} />
     <Block look={BOY3} pose={POSE.talk(t)} face={{ e: 'happy', talk: Math.abs(Math.sin(t * 9)) }} at={[-0.8, SW, -0.3]} turn={60} />
@@ -190,13 +190,13 @@ const S09: S = ({ t }) => {
   </World>;
 };
 // 10 "Well, except one time": close on his face, slow push
-const S10: S = ({ t }) => <World mood={MOODS.day} t={t} t0={14.76} cam={shot([0, 2.05, -0.6], 1.3, 6, 0, 44)} push={0.25}>
+const S10: S = ({ t }) => <World mood={MOODS.day} t={t} t0={cue(5, 'well')} cam={shot([0, 2.05, -0.6], 1.3, 6, 0, 44)} push={0.25}>
   <Town /><Block look={LEO} pose={{ ...POSE.stand(t), head: [12, 4, 6] }} face={{ e: 'worried', look: 0.4, blink: blink(t) }} at={[0, SW, -0.6]} turn={-6} scale={TALL} />
 </World>;
 // 11 "When he was six, on the playground swings": golden memory
 const S11: S = ({ t }) => {
   const sw = Math.sin(t * 2.4) * 18;
-  return <World mood={WARM} t={t} t0={16.25} cam={shot([-1.1, 1.0, -3], 2.6, 28, 6, 50)} push={0.12}>
+  return <World mood={WARM} t={t} t0={cue(6, 'when')} cam={shot([-1.1, 1.0, -3], 2.6, 28, 6, 50)} push={0.12}>
     <Playground t={t} />
     <group position={[-1.1, 2.68, -3]} rotation={[(Math.PI / 180) * sw, 0, 0]}><Block look={LEO_KID} pose={{ ...POSE.sit(t), la: [150, -8], ra: [150, -8] }} face={{ e: 'grin', blink: blink(t) }} at={[0, -2.55, 0.05]} scale={KIDS} /></group>
     <group position={[2.6, 2.68, -3]}><Block look={MIA_KID} pose={{ ...POSE.sit(t), la: [150, -8], ra: [150, -8] }} face={{ e: 'happy', blink: blink(t, 4) }} at={[0, -2.55, 0.05]} scale={KIDS} /></group>
@@ -206,14 +206,14 @@ const S11: S = ({ t }) => {
 const S12: S = ({ t }) => {
   const up = cue(6, 'pinky');
   const arm = kfArm(t, [[0, [10, 6]], [up, [78, -32]]]);
-  return <World mood={WARM} t={t} t0={18.15} cam={shot([0.6, 0.85, 1.6], 2.5, 8, 4, 46)} push={0.14}>
+  return <World mood={WARM} t={t} t0={cue(6, 'he', 1)} cam={shot([0.6, 0.85, 1.6], 2.5, 8, 4, 46)} push={0.14}>
     <Playground t={t} />
     <Block look={LEO_KID} pose={{ ...POSE.stand(t), ra: arm }} face={{ e: 'happy', blink: blink(t) }} at={[0.08, 0.02, 1.6]} turn={38} scale={KIDS} hold={pinky(LEO.skin)} />
     <Block look={MIA_KID} pose={{ ...POSE.stand(t, 1), la: arm, head: [0, 8, 6] }} face={{ e: 'love', blink: blink(t, 5) }} at={[1.12, 0.02, 1.6]} turn={-38} scale={KIDS} holdL={pinky(MIA_KID.skin)} />
   </World>;
 };
 // 13 "that one day, they'd get married": she hugs him, he grins
-const S13: S = ({ t }) => <World mood={WARM} t={t} t0={19.59} cam={shot([0.4, 0.8, 1.6], 2.6, -20, 2, 48)} push={0.12}>
+const S13: S = ({ t }) => <World mood={WARM} t={t} t0={cue(6, 'that')} cam={shot([0.4, 0.8, 1.6], 2.6, -20, 2, 48)} push={0.12}>
   <Playground t={t} />
   <Block look={LEO_KID} pose={{ ...POSE.cheer(t), y: 0 }} face={{ e: 'grin' }} at={[0, 0.02, 1.6]} turn={30} scale={KIDS} />
   <Block look={MIA_KID} pose={POSE.hug()} face={{ e: 'love' }} at={[0.75, 0.02, 1.75]} turn={-60} scale={KIDS} />
@@ -221,7 +221,7 @@ const S13: S = ({ t }) => <World mood={WARM} t={t} t0={19.59} cam={shot([0.4, 0.
 // 14 "Then her family moved away": the car leaves, Leo waves from the sidewalk
 const S14: S = ({ t }) => {
   const cx = 1 + Math.max(0, t - 21.4) * 6;
-  return <World mood={DOORS} t={t} t0={21.25} cam={{ p: [-4.4, 1.0, -2.6], tg: [1, 0.9, 2], fov: 54 }} push={0}>
+  return <World mood={DOORS} t={t} t0={cue(7, 'then')} cam={{ p: [-4.4, 1.0, -2.6], tg: [1, 0.9, 2], fov: 54 }} push={0}>
     <Town />
     <Car at={[cx, 0, 2.2]} color="#3a7ae0" />
     <Box s={[1.1, 0.5, 1.2]} p={[cx - 0.4, 2.0, 2.2]} m={paint('#c08a5a', 0.7)} />
@@ -229,42 +229,42 @@ const S14: S = ({ t }) => {
   </World>;
 };
 // 15 "Years went by": the empty swing at night
-const S15: S = ({ t }) => <World mood={MOODS.night} t={t} t0={22.71} cam={shot([2.6, 1.0, -3], 2.8, 0, 4, 46)} push={0.2}>
+const S15: S = ({ t }) => <World mood={MOODS.night} t={t} t0={cue(7, 'years')} cam={shot([2.6, 1.0, -3], 2.8, 0, 4, 46)} push={0.2}>
   <Playground t={t} night />
 </World>;
 // 16 "and Leo forgot all about it": grown up on his couch, happy
-const S16: S = ({ t }) => <World mood={MOODS.inside} t={t} t0={23.33} cam={shot([0, 1.15, -1.3], 3.2, 16, 6, 48)} push={0.12}>
+const S16: S = ({ t }) => <World mood={MOODS.inside} t={t} t0={cue(7, 'and')} cam={shot([0, 1.15, -1.3], 3.2, 16, 6, 48)} push={0.12}>
   <Room w={8} d={7} wall="#bfe0f2" floor="wood" />
   <Couch at={[0, 0, -1.6]} color="#e0624a" /><Frame at={[0, 2.0, -3.48]} w={1.1} h={0.7} seed={6} />
   <Block look={LEO} pose={{ ...POSE.sit(t), la: [40, 40], ra: [40, 40] }} face={{ e: 'happy', blink: blink(t) }} at={[0, 0.35, -1.35]} scale={TALL} />
 </World>;
 // 17 "Until his wedding day": the whole garden
-const S17: S = ({ t }) => <World mood={MOODS.day} t={t} t0={24.9} cam={{ p: [1.2, 3.4, 6.2], tg: [0, 1.4, -5], fov: 50 }} push={0.2}>
+const S17: S = ({ t }) => <World mood={MOODS.day} t={t} t0={cue(8, 'until')} cam={{ p: [1.2, 3.4, 6.2], tg: [0, 1.4, -5], fov: 50 }} push={0.2}>
   <Wedding t={t} />
   <Block look={LEO_SUIT} pose={POSE.stand(t)} face={{ e: 'happy' }} at={[-0.75, 0, -5.4]} turn={90} scale={TALL} />
   <Block look={BRIDE} pose={POSE.stand(t, 1)} face={{ e: 'love' }} at={[0.75, 0, -5.4]} turn={-90} />
   <Block look={PRIEST} pose={POSE.stand(t)} face={{ e: 'smile' }} at={[0, 0, -6.5]} />
 </World>;
 // 18 "The priest turned to him and asked": the priest, close
-const S18: S = ({ t }) => <World mood={MOODS.day} t={t} t0={26.16} cam={shot([0, 1.5, -6.5], 1.6, -16, 2, 44)} push={0.12}>
+const S18: S = ({ t }) => <World mood={MOODS.day} t={t} t0={cue(8, 'the')} cam={shot([0, 1.5, -6.5], 1.6, -16, 2, 44)} push={0.12}>
   <Wedding t={t} />
   <Block look={PRIEST} pose={{ ...POSE.talk(t), head: [kf(t, [[26.2, 0], [26.4, -26]]), 0, 0] }} face={{ e: 'smile', talk: talking(t, [8]), blink: blink(t) }} at={[0, 0, -6.5]} />
 </World>;
 // 19 "do you take her to be your wife?": over Leo's shoulder to the bride
-const S19: S = ({ t }) => <World mood={MOODS.day} t={t} t0={27.4} cam={{ p: [-1.5, 2.0, -3.6], tg: [0.75, 1.45, -5.4], fov: 46 }} push={0.1}>
+const S19: S = ({ t }) => <World mood={MOODS.day} t={t} t0={cue(8, 'do')} cam={{ p: [-1.5, 2.0, -3.6], tg: [0.75, 1.45, -5.4], fov: 46 }} push={0.1}>
   <Wedding t={t} />
   <Block look={LEO_SUIT} pose={POSE.stand(t)} face={{ e: 'happy' }} at={[-0.75, 0, -5.4]} turn={90} scale={TALL} />
   <Block look={BRIDE} pose={POSE.stand(t, 1)} face={{ e: 'love', blink: blink(t, 3) }} at={[0.75, 0, -5.4]} turn={-90} />
 </World>;
 // 20 "I do, Leo said": Leo, close and happy
-const S20: S = ({ t }) => <World mood={MOODS.day} t={t} t0={28.69} cam={shot([-0.75, 1.9, -5.4], 1.4, 62, 0, 44)} push={0.12}>
+const S20: S = ({ t }) => <World mood={MOODS.day} t={t} t0={cue(9, 'i')} cam={shot([-0.75, 1.9, -5.4], 1.4, 62, 0, 44)} push={0.12}>
   <Wedding t={t} />
   <Block look={LEO_SUIT} pose={POSE.stand(t)} face={{ e: 'grin', talk: t < 29.2 ? Math.abs(Math.sin(t * 12)) : 0, blink: blink(t) }} at={[-0.75, 0, -5.4]} turn={90} scale={TALL} />
 </World>;
 // 21 "And right there, he shrank three whole feet": the drop, with a shake
 const S21: S = ({ t }) => {
   const at = cue(9, 'shrank'), hit = t > at;
-  return <World mood={MOODS.day} t={t} t0={29.89} cam={shot([0, 1.4, -5.4], 3.1, 0, 4, 50)} push={0.06} shake={hit && t < at + 0.5 ? 0.05 : 0}>
+  return <World mood={MOODS.day} t={t} t0={cue(9, 'and')} cam={shot([0, 1.4, -5.4], 3.1, 0, 4, 50)} push={0.06} shake={hit && t < at + 0.5 ? 0.05 : 0}>
     <Wedding t={t} />
     <Block look={LEO_SUIT} pose={hit ? POSE.shock() : POSE.stand(t)} face={{ e: hit ? 'shock' : 'happy', blink: blink(t) }} at={[-0.75, 0, -5.4]} turn={50} scale={shrink(t, at, TALL, SHORT)} />
     <Block look={BRIDE} pose={hit ? POSE.shock() : POSE.stand(t, 1)} face={{ e: hit ? 'shock' : 'love' }} at={[0.75, 0, -5.4]} turn={-50} />
@@ -272,25 +272,25 @@ const S21: S = ({ t }) => {
   </World>;
 };
 // 22 "Everyone gasped": the guests, from the front
-const S22: S = ({ t }) => <World mood={MOODS.day} t={t} t0={32.32} cam={{ p: [-0.2, 2.5, -5.4], tg: [-2.6, 0.8, -1.2], fov: 50 }} push={0.15}>
+const S22: S = ({ t }) => <World mood={MOODS.day} t={t} t0={cue(10, 'everyone')} cam={{ p: [-0.2, 2.5, -5.4], tg: [-2.6, 0.8, -1.2], fov: 50 }} push={0.15}>
   <Wedding t={t} guests={(i) => ({ e: i % 3 ? 'shock' : 'scared', pose: { ...POSE.sit(t + i), la: [38, 42], ra: [38, 42], lean: -8 } })} />
 </World>;
 // 23 "Then the doors burst open"
 const S23: S = ({ t }) => {
   const at = cue(10, 'burst');
-  return <World mood={DOORS} t={t} t0={33.38} cam={{ p: [0.6, 1.5, 4.8], tg: [0, 1.9, 10], fov: 50 }} push={0.08} shake={t > at && t < at + 0.35 ? 0.04 : 0}>
+  return <World mood={DOORS} t={t} t0={cue(10, 'then')} cam={{ p: [0.6, 1.5, 4.8], tg: [0, 1.9, 10], fov: 50 }} push={0.08} shake={t > at && t < at + 0.35 ? 0.04 : 0}>
     <Wedding t={t} doors={kf(t, [[0, 0], [at, 100]], 0.25)} />
   </World>;
 };
 // 24 "It was Mia, in tears": she stands in the doorway
-const S24: S = ({ t }) => <World mood={DOORS} t={t} t0={34.86} cam={{ p: [0.3, 1.4, 5.4], tg: [0, 1.4, 10.2], fov: 46 }} push={0.2}>
+const S24: S = ({ t }) => <World mood={DOORS} t={t} t0={cue(11, 'it')} cam={{ p: [0.3, 1.4, 5.4], tg: [0, 1.4, 10.2], fov: 46 }} push={0.2}>
   <Wedding t={t} doors={100} />
   <Block look={MIA} pose={POSE.sad(t)} face={{ e: 'cry', tears: 1, blink: blink(t) }} at={[0, 0, 10.2]} turn={180} />
 </World>;
 // 25 "holding up her little finger. I kept mine.": close, the pinky goes up
 const S25: S = ({ t }) => {
   const up = cue(11, 'holding');
-  return <World mood={DOORS} t={t} t0={36.3} cam={{ p: [0.4, 1.55, 7.2], tg: [0, 1.65, 10.2], fov: 48 }} push={0.18}>
+  return <World mood={DOORS} t={t} t0={cue(11, 'holding')} cam={{ p: [0.4, 1.55, 7.2], tg: [0, 1.65, 10.2], fov: 48 }} push={0.18}>
     <Wedding t={t} doors={100} />
     <Block look={MIA} pose={{ ...POSE.stand(t), la: kfArm(t, [[0, [4, 5]], [up, [118, -24]]], 0.5), head: [0, 4, 0] }} face={{ e: 'cry', tears: 1, blink: blink(t, 2), talk: talking(t, [11]) > 0 && t > 37.4 ? talking(t, [11]) * 0.5 : 0 }} at={[0, 0, 10.2]} turn={180} holdL={pinky(MIA.skin)} />
   </World>;
@@ -303,8 +303,8 @@ const Pops: React.FC = () => <>
 </>;
 
 export const SHOTS: [S, number][] = [
-  [S01, 0], [S02, 1.19], [S03, 3.35], [S04, 4.69], [S05, 6.34], [S06, 8.02], [S07, 10.02], [S08, 11.78], [S09, 12.86],
-  [S10, 14.76], [S11, 16.25], [S12, 18.15], [S13, 19.59], [S14, 21.25], [S15, 22.71], [S16, 23.33], [S17, 24.9],
-  [S18, 26.16], [S19, 27.4], [S20, 28.69], [S21, 29.89], [S22, 32.32], [S23, 33.38], [S24, 34.86], [S25, 36.3],
+  [S01, 0], [S02, cue(1, 'every')], [S03, cue(2, 'promise')], [S04, cue(2, 'and')], [S05, cue(3, 'promise')], [S06, cue(3, 'spill')], [S07, cue(4, 'leo')], [S08, cue(4, 'almost')], [S09, cue(4, 'because')],
+  [S10, cue(5, 'well')], [S11, cue(6, 'when')], [S12, cue(6, 'he', 1)], [S13, cue(6, 'that')], [S14, cue(7, 'then')], [S15, cue(7, 'years')], [S16, cue(7, 'and')], [S17, cue(8, 'until')],
+  [S18, cue(8, 'the')], [S19, cue(8, 'do')], [S20, cue(9, 'i')], [S21, cue(9, 'and')], [S22, cue(10, 'everyone')], [S23, cue(10, 'then')], [S24, cue(11, 'it')], [S25, cue(11, 'holding')],
 ];
 export const Overlays = Pops;

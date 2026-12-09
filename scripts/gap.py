@@ -21,4 +21,4 @@ for i in range(len(TL['parts'])-1):
     e=TL['parts'][i]['start']+TL['parts'][i]['dur']; s2=TL['parts'][i+1]['start']
     if s2-e>0.6: br|=(tv>e+0.4)&(tv<s2)
 print(f'while talking the voice is {np.median(gap):.1f} dB above the music (worst 10%: {np.percentile(gap,10):.1f} dB). '
-      f'Music: {np.median(Mm[sp]):.1f} LUFS under speech, {np.median(Mm[br]) if br.any() else float("nan"):.1f} LUFS in the breaths.')
+      f'Music: {np.median(Mm[sp]):.1f} LUFS under speech, {(f"{np.median(Mm[br]):.1f} LUFS" if br.any() and np.isfinite(np.median(Mm[br])) else "n/a (breaths too short to measure)")} in the breaths.')
